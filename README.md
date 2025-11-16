@@ -1,175 +1,191 @@
- <h1 align="center"> Airbus Inventory Management System</h1>
+ <h1 align="center"> Gestão de Inventário da Airbus </h1>
  
  ---
  
-  [Objective:](https://github.com/Akash-goyal-github/Inventory-Management-System/blob/main/Problem%20Statement.PNG) 
 
-      1. Design and implement the REST APIs to integrate with Sql database
-          1. GET all products of a given category
-          2. GET all products
-          3. POST to add new product
-          4. PUT to update a existing product
-          5. Delete a product
-      2. Implement APIs with the best REST Practices.
-      3. Implement custom error handling in APIs to gracefully handle all exceptions.
-      4. Use JWT Tokens and validate all endpoints for security.
-      5. Develop a UI:
-          1. Use REST APIs to display all the product names, description and units in a table, 
-          2. Filters for data.
-          3. Add / Update the product.
-          4. Search Product based on Category
+      1. Projetar e implementar as APIs REST para integração com o banco de dados SQL
 
+1. GET para todos os produtos de uma determinada categoria
 
-  RoadMap:
-  
-      1. Login to the Angular Application.
-          
-          Default Login Credentials:
-            username: airbus02@gmail.com
-            password:1234
-            
-      2. Perform Any CRUD Operations.
+2. GET para todos os produtos
 
-  Actions:
+3. POST para adicionar um novo produto
 
-        1. Fork this repository.
-        2. Clone the repository and cd into spring boot files.
-        3. Install dependencies through npm install in Angular AirbusInventory.
-        5. Create database and tables in your Local System:-
-              1. Create a Database in your system: create database Product;
-              2. Create Product, User Tables
-              (commands given below in Road Map Test and also in Spring -> src/main/resources-> schema.sql)
-        6. Run the airbus-management-spring as Spring boot App on the server port 8080 and configure the datasource with your mysql user credentials(in Application Properties).
-        7. Run the frontend -ng serve which shall run on port:4200.
-        
+4. PUT para atualizar um produto existente
+
+5. Excluir um produto
+
+2. Implementar APIs com as melhores práticas REST.
+
+3. Implementar tratamento de erros personalizado nas APIs para lidar com todas as exceções de forma adequada.
+
+4. Usar tokens JWT e validar todos os endpoints para segurança.
+
+5. Desenvolver uma interface de usuário:
+
+1. Usar APIs REST para exibir todos os nomes, descrições e unidades dos produtos em uma tabela.
+
+2. Filtros de dados.
+
+3. Adicionar/Atualizar o produto.
+
+4. Buscar produtos por categoria.
+
+Roteiro:
+
+1. Fazer login no aplicativo Angular.
+
+Credenciais de login padrão:
+
+Nome de usuário: airbus02@gmail.com
+
+Senha: 1234
+
+2. Realizar quaisquer operações CRUD.
+
+Ações:
+
+1. Faça um fork deste repositório.
+
+2. Clone o repositório e acesse a pasta do Spring Boot.
+
+3. Instale as dependências usando o comando `npm install` no Angular AirbusInventory.
+
+5. Crie o banco de dados e as tabelas no seu sistema local:
+
+1. Crie um banco de dados no seu sistema: `create database Product`;
+
+2. Crie as tabelas `Product` e `User`.
+
+(Os comandos estão disponíveis abaixo no Roadmap Test e também em Spring -> src/main/resources -> schema.sql)
+
+6. Execute o airbus-management-spring como um aplicativo Spring Boot na porta 8080 do servidor e configure a fonte de dados com suas credenciais de usuário do MySQL (nas Propriedades do Aplicativo).
+
+7. Execute o frontend com o comando `ng serve`, que deverá ser executado na porta 4200.
+
 ---
 
-RoadMap to test Inventory Management System project:
+Roteiro para testar o projeto do Sistema de Gerenciamento de Estoque:
 -----------------------------------------------------------------------------------------------
 
-This project was generated with Angular CLI: 12.2.3.
+Este projeto foi gerado com o Angular CLI: 12.2.3.
 
-Create Tables : Go to  
------------------------------------------------------------------------------------------------
-	
-Credentials to login to my sql:- (change in application.properties file in Spring Project)
-
-1. Creating Product Database-
-
-        create database Product;
-	
-2. Creating Product Table-
-	
-	    use Product;
-        drop table Product;
-        create table Product(
-        productId varchar(256) Unique not null,
-        productName varchar(256),
-        productDescription varchar(3500),
-        productCategory varchar(256),
-        units int
-        );
-
-3. Creating User Table-
-
-	
-        drop table User;
-        create table User(
-        username varchar(256),
-        password varchar(256)
-        );
-
-4. Inserting Manual Data in user Table-
-
-		use Product;
-		insert into User(username,password) Values("airbus01@gmail.com","$2a$10$slYQmyNdGzTn7ZLBXBChFOC9f6kFjAqPhccnP6DxlWXx2lPk1C3G6");
-		insert into User(username,password) Values("airbus02","$2a$10$ZnnAdfh3cc7a/b1aODLeoOjifNPbHL6Vo8kpRJj.muPsVp1697hJO");
-		
-		//These are encrypted password using Bcrypt.( We have used Bcrypt so that no one can access our password from database.
-		
-		1st one means:- username - airbus01@gmail.com, password- password
-		2nd one means:- username - airbus02@gmail.com, password- 1234
-
-
-Note:- The same SQL Statements are also present in schema.sql file (Under src/main/resources)
+Criar Tabelas: Acesse
 -----------------------------------------------------------------------------------------------
 
+Credenciais para acessar o MySQL: (alterar no arquivo application.properties do projeto Spring)
 
-# Know your server:
+1. Criando o Banco de Dados de Produtos:
 
-1. Login to the application -
+create database Product;
 
-Post Request - http://localhost:8080/airbusManagement/JWT/authenticateUser
+2. Criando a Tabela de Produtos:
 
-    Expecting Json data-{username, password}
+use Product;
 
-Assumptions:-
+drop table Product;
 
-    1. username should be of Email Id format.
-    2. username and password can not be Null.
+create table Product(
+productId varchar(256) Unique not null,
+productName varchar(256),
+productDescription varchar(3500),
+productCategory varchar(256),
+units int
 
-        Default Login Credentials:
-                    username: airbus02@gmail.com
-                    password:1234
+);
 
-2. GET all products -
+3. Criando a Tabela de Usuários:
 
-Get Request - http://localhost:8080/airbusManagement/getAllProducts 
- 
-      expecting header - { 'Authorization', Bearer ${token} }.
+drop table User;
 
+create table User(
+username varchar(256),
+password varchar(256)
 
-3. GET all products of a given category -
+);
 
-Get Request - http://localhost:8080/airbusManagement/getProductsByCategory/{categoryName} 
+4. Inserindo Dados Manualmente na Tabela de Usuários:
 
-    expecting header - { 'Authorization', Bearer ${token} }.
+use Product;
+INSERT INTO User(username,password) VALUES("airbus01@gmail.com","$2a$10$slYQmyNdGzTn7ZLBXBChFOC9f6kFjAqPhccnP6DxlWXx2lPk1C3G6");
 
-4. Add all products -
+INSERT INTO User(username,password) VALUES("airbus02","$2a$10$ZnnAdfh3cc7a/b1aODLeoOjifNPbHL6Vo8kpRJj.muPsVp1697hJO");
 
-Post Request - http://localhost:8080/airbusManagement/addProduct 
+//Estas são senhas criptografadas usando Bcrypt. (Utilizamos Bcrypt para que ninguém possa acessar nossas senhas no banco de dados.)
 
-      Expecting Json data - {productId,productName,productDescription,productCategory,units} 
-      expecting header - { 'Authorization', Bearer ${token} }.
+A primeira significa: nome de usuário - airbus01@gmail.com, senha - password
 
+A segunda significa: nome de usuário - airbus02@gmail.com, senha - 1234
 
-5. Update product -
+Observação: As mesmas instruções SQL também estão presentes no arquivo schema.sql (em src/main/resources)
+-----------------------------------------------------------------------------------------------
 
-Post Request - http://localhost:8080/airbusManagement/updateProduct/{ProductId} 
+# Conheça seu servidor:
 
-      Expecting Json data - {productId,productName,productDescription,productCategory,units} 
-      expecting header - { 'Authorization', Bearer ${token} }.
-    
+1. Faça login no aplicativo -
 
-6. Delete product-
+Requisição POST - http://localhost:8080/airbusManagement/JWT/authenticateUser
 
-Delete Request - http://localhost:8080/airbusManagement/deleteProduct/{ProductId}
+Dados JSON esperados: {nome de usuário, senha}
 
-    expecting header - { 'Authorization', Bearer ${token} }.
+Suposições:
 
+1. O nome de usuário deve estar no formato de um endereço de e-mail.
+
+2. O nome de usuário e a senha não podem ser nulos.
+
+Credenciais de login padrão:
+
+nome de usuário: airbus02@gmail.com
+
+senha: 1234
+
+2. GET todos os produtos 1. Solicitação GET - http://localhost:8080/airbusManagement/getAllProducts
+
+Cabeçalho esperado: { 'Authorization', Bearer ${token} }.
+
+2. Solicitação GET de todos os produtos de uma determinada categoria -
+
+Solicitação GET - http://localhost:8080/airbusManagement/getProductsByCategory/{categoryName}
+
+Cabeçalho esperado: { 'Authorization', Bearer ${token} }.
+
+3. Solicitação POST de todos os produtos - http://localhost:8080/airbusManagement/addProduct
+
+Dados JSON esperados: {productId,productName,productDescription,productCategory,units}
+
+Cabeçalho esperado: { 'Authorization', Bearer ${token} }.
+
+4. Solicitação POST de atualização de produto -
+
+Solicitação POST - http://localhost:8080/airbusManagement/updateProduct/{ProductId} Esperando dados JSON - {productId,productName,productDescription,productCategory,units}
+
+Esperando cabeçalho - { 'Authorization', Bearer ${token} }.
+
+6. Excluir produto -
+
+Requisição de exclusão - http://localhost:8080/airbusManagement/deleteProduct/{ProductId}
+
+Esperando cabeçalho - { 'Authorization', Bearer ${token} }.
 
 Stack:
 
-    -Spring Boot Application
-    -Spring MVC
-    -Spring Jdbc
-    -Maven
-    -sql database
-    -Angular
+-Aplicação Spring Boot
 
+-Spring MVC
 
-Steps to be followed in running Angular:
+-Spring JDBC
 
-      1.npm install, npm run build, npm serve.
+-Maven
 
-features used for UI display:
+-Banco de dados SQL
 
-      1. Angular Material
-      2. Responsive Design, Bootstrap, HTML 5.1, CSS
+-Angular
 
-For further help:
+Passos a serem seguidos para executar o Angular:
 
-To get more help on the Angular CLI use ng help or go check out the Angular CLI README.
+1. npm install, npm run build, npm serve.
+Enviar feedback
+Use as setas para ver a tradução completa.
 
------------------------------------------------------------------------------------------------
 
